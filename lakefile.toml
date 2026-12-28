@@ -1,0 +1,51 @@
+name = "LeanStructural"
+version = "0.1.0"
+defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink"]
+
+[[lean_lib]]
+name = "Branching"
+
+[[lean_lib]]
+name = "Rulers"
+
+[[lean_lib]]
+name = "Vines"
+
+[[lean_lib]]
+name = "LimbWords"
+
+[[lean_lib]]
+name = "BearerRule"
+
+[[lean_lib]]
+name = "Spacing"
+
+[[lean_lib]]
+name = "NoSingleLimbLoop"
+
+[[lean_lib]]
+name = "VerifyStructural"
+
+[[lean_lib]]
+name = "RedRunsByStart"
+
+[[lean_lib]]
+name = "GreenRunsByStart"
+
+[[lean_lib]]
+name = "BlueSeedsTrackRoot"
+
+[[lean_lib]]
+name = "OddLineComposition"
+
+[[lean_lib]]
+name = "NoRepeatingLimb"
+
+[[lean_lib]]
+name = "JointsAndVines"
+
+[[lean_lib]]
+name = "FilterLadderResidueGrowth"
+
+[[lean_lib]]
+name = "PadicVineLink"

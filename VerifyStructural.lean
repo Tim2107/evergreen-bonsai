@@ -1,0 +1,333 @@
+import Branching
+import Rulers
+import Vines
+import LimbWords
+import BearerRule
+import Spacing
+import NoSingleLimbLoop
+import RedRunsByStart
+import GreenRunsByStart
+import BlueSeedsTrackRoot
+import OddLineComposition
+import NoRepeatingLimb
+import JointsAndVines
+import FilterLadderResidueGrowth
+import PadicVineLink
+
+/-!
+# VerifyStructural: Axiom Audit for All Public Theorems
+-/
+
+-- Branching
+#print axioms LeanStructural.redNode_isOdd
+#print axioms LeanStructural.greenNode_isOdd
+#print axioms LeanStructural.seed_isOdd
+#print axioms LeanStructural.seed_isEntryClass
+#print axioms LeanStructural.sprout_isSeed
+#print axioms LeanStructural.shortShootRaw_eq_exact
+#print axioms LeanStructural.shortShootRaw_isRedNode
+#print axioms LeanStructural.shortShootParentRaw_isSource
+#print axioms LeanStructural.shortShoot_parent_roundtrip
+#print axioms LeanStructural.parent_shortShoot_roundtrip
+#print axioms LeanStructural.shortShoot_some_iff
+#print axioms LeanStructural.shortShootParent_some_iff
+#print axioms LeanStructural.shortShoot_option_roundtrip
+#print axioms LeanStructural.longShootRaw_eq_exact
+#print axioms LeanStructural.longShootRaw_isGreenNode
+#print axioms LeanStructural.longShootParentRaw_isSource
+#print axioms LeanStructural.longShoot_parent_roundtrip
+#print axioms LeanStructural.parent_longShoot_roundtrip
+#print axioms LeanStructural.longShoot_some_iff
+#print axioms LeanStructural.longShootParent_some_iff
+#print axioms LeanStructural.longShoot_option_roundtrip
+#print axioms LeanStructural.odd_node_classification
+#print axioms LeanStructural.classifyOddRole_sound
+#print axioms LeanStructural.shortShootRaw_lt
+#print axioms LeanStructural.longShootRaw_gt
+
+-- Rulers
+#print axioms LeanStructural.twoAdicVal_zero
+#print axioms LeanStructural.twoAdicVal_odd
+#print axioms LeanStructural.twoAdicVal_two_mul
+#print axioms LeanStructural.twoAdicVal_four_mul
+#print axioms LeanStructural.twoAdicVal_three_mul
+#print axioms LeanStructural.twoAdicVal_pow_two
+#print axioms LeanStructural.rulerTwoAdic_eq_succ
+#print axioms LeanStructural.twoAdicVal_add_pow_two
+#print axioms LeanStructural.threeAdicVal_zero
+#print axioms LeanStructural.threeAdicVal_not_dvd
+#print axioms LeanStructural.threeAdicVal_three_mul
+#print axioms LeanStructural.threeAdicVal_coprime_mul
+#print axioms LeanStructural.threeAdicVal_four_mul
+#print axioms LeanStructural.threeAdicVal_pow_three_mul
+#print axioms LeanStructural.rulerThreeAdic_eq_succ
+#print axioms LeanStructural.rulerThreeAdic_three_mul
+#print axioms LeanStructural.rulerThreeAdic_three_mul_add_one
+#print axioms LeanStructural.rulerThreeAdic_three_mul_add_two
+#print axioms LeanStructural.mirrorBuild_length
+#print axioms LeanStructural.mirrorBuild_reverse
+#print axioms LeanStructural.mirrorBuild_getD_eq_twoAdicVal
+#print axioms LeanStructural.mirrorBuild_filter_nonzero
+#print axioms LeanStructural.shortShootDownHops_eq_twoAdicVal
+#print axioms LeanStructural.longShootDownHops_eq_rulerThreeAdic
+#print axioms LeanStructural.longShootBackExtraHops_eq_fourAdicVal
+#print axioms LeanStructural.longShootBackTotalHops_eq_fourAdicVal_succ
+#print axioms LeanStructural.longShootBackExit_parity_rule
+
+-- Vines
+#print axioms LeanStructural.vine_no_shortShoot
+#print axioms LeanStructural.vine_no_longShoot
+#print axioms LeanStructural.redNode_exit_table
+#print axioms LeanStructural.greenNode_exit_table
+#print axioms LeanStructural.iterateShortShoot_exact
+#print axioms LeanStructural.pow_two_mod_three
+#print axioms LeanStructural.shortShootRun_vine_flip_mod1
+#print axioms LeanStructural.iterateLongShoot_exact
+#print axioms LeanStructural.pow_four_mod_three
+#print axioms LeanStructural.longShootRun_exit_rule
+
+-- LimbWords
+#print axioms LeanStructural.expandRunBlocks_groupIntoRunBlocks
+#print axioms LeanStructural.totalDoublings_append
+#print axioms LeanStructural.followWord_append
+#print axioms LeanStructural.applyStep_exact_equation
+#print axioms LeanStructural.applyStep_short_isRedNode
+#print axioms LeanStructural.applyStep_long_isGreenNode
+#print axioms LeanStructural.applyStep_output_odd_pos
+#print axioms LeanStructural.followWord_output_odd_pos
+#print axioms LeanStructural.applyStep_not_vine
+#print axioms LeanStructural.followWord_no_internal_vine
+#print axioms LeanStructural.applyStep_short_long_disjoint
+
+-- BearerRule
+#print axioms LeanStructural.shortShoot_sprout_of_longShoot
+#print axioms LeanStructural.shortShoot_two_mul_add_one
+#print axioms LeanStructural.bearerRule_followedBy_R
+#print axioms LeanStructural.bearerRule_at_V
+#print axioms LeanStructural.bearerRule_followedBy_GG
+#print axioms LeanStructural.bearerRule_followedBy_GV
+#print axioms LeanStructural.bearerRule_followedBy_GR
+#print axioms LeanStructural.followWord_replicate_short_two_mul_add_one
+#print axioms LeanStructural.sprout_follows_GRc
+#print axioms LeanStructural.bearerRule_followedBy_GRcG
+#print axioms LeanStructural.bearerRule_followedBy_GRcV
+#print axioms LeanStructural.split_word_at_bearer
+#print axioms LeanStructural.pureRed_never_selfGrafts
+#print axioms LeanStructural.twoOrMoreRedThenGreen_never_selfGrafts
+#print axioms LeanStructural.caseB_unique_bearer_is_nodeBeforeVine
+#print axioms LeanStructural.greenFirst_unique_bearer_is_finalVineNode
+#print axioms LeanStructural.threeSegment_RGR_requires_a_eq_c_succ
+
+-- Spacing
+#print axioms LeanStructural.inputSpacing_pos
+#print axioms LeanStructural.outputSpacing_pos
+#print axioms LeanStructural.seedLanePeriod_pos
+#print axioms LeanStructural.hitRow_lands_on_seedAtRow
+#print axioms LeanStructural.copyRow_ne_self_iff_sprout_ne_seed
+#print axioms LeanStructural.pow_two_not_dvd_three
+#print axioms LeanStructural.pow_three_odd
+#print axioms LeanStructural.pow_three_mod_four
+#print axioms LeanStructural.pow_three_dvd_of_mul_eq_pow_two_mul
+#print axioms LeanStructural.four_mul_pow_three_dvd
+#print axioms LeanStructural.applyStep_diff_equation
+#print axioms LeanStructural.followWord_diff_equation
+#print axioms LeanStructural.applyStep_add_even_three
+#print axioms LeanStructural.followWord_add_stride
+#print axioms LeanStructural.followLimbToVine_add_lane
+#print axioms LeanStructural.same_word_forces_spacing
+#print axioms LeanStructural.natDist_pos_of_ne
+#print axioms LeanStructural.threeAdic_draining_step
+#print axioms LeanStructural.threeAdic_draining_no_infinite_hit_chain
+#print axioms LeanStructural.pow_two_dvd_of_twoAdicVal_ge
+#print axioms LeanStructural.shortShoot_run_spacing
+#print axioms LeanStructural.pow_three_dvd_of_threeAdicVal_ge
+#print axioms LeanStructural.longShoot_run_spacing
+#print axioms LeanStructural.caseA_verified_hits
+#print axioms LeanStructural.caseB_verified_hits
+#print axioms LeanStructural.caseC_verified_hits
+#print axioms LeanStructural.spacing_wordRGGR
+#print axioms LeanStructural.spacing_wordRRGR
+#print axioms LeanStructural.spacing_wordRRGRGR
+#print axioms LeanStructural.trace_RRGR_local_bearer
+#print axioms LeanStructural.trace_RRGRGR_local_bearer
+
+-- NoSingleLimbLoop
+#print axioms LeanStructural.shortShoot_no_self_loop
+#print axioms LeanStructural.longShoot_no_self_loop
+#print axioms LeanStructural.pureShortRun_strict_decrease
+#print axioms LeanStructural.pureShortRun_no_loop
+#print axioms LeanStructural.pureLongRun_strict_increase
+#print axioms LeanStructural.pureLongRun_le
+#print axioms LeanStructural.pureLongRun_no_loop
+#print axioms LeanStructural.followWord_nonempty_red_or_green
+#print axioms LeanStructural.seed_no_direct_return
+#print axioms LeanStructural.sameWord_distinct_entries_never_collide
+#print axioms LeanStructural.strictly_shifted_copy_never_equals_start
+#print axioms LeanStructural.caseA_never_selfGrafts
+#print axioms LeanStructural.caseB_never_selfGrafts
+#print axioms LeanStructural.caseC_exact_identity
+#print axioms LeanStructural.caseC_copyStep_lt_hitPeriod
+#print axioms LeanStructural.caseC_never_selfGrafts
+#print axioms LeanStructural.no_selfGrafting_of_CopyRowNeSelf
+
+-- RedRunsByStart
+#print axioms LeanStructural.odd_shortShoot_or_longShoot_or_seed
+#print axioms LeanStructural.shortShoot_longShoot_seed_pairwise_disjoint
+#print axioms LeanStructural.odd_three_way_partition
+#print axioms LeanStructural.redRunNode_step_transition
+#print axioms LeanStructural.redRunNode_step_eq_shortShootRaw
+#print axioms LeanStructural.redRunNode_isShortShoot
+#print axioms LeanStructural.redRunStart_add_one_mod_eight
+#print axioms LeanStructural.redRunStart_mod_eight
+#print axioms LeanStructural.redRunStart_no_prior_red_step
+#print axioms LeanStructural.redRunEnd_no_further_red_step
+#print axioms LeanStructural.redRunNode_interior_shortShoot_step
+#print axioms LeanStructural.redRunNode_exists_of_isShortShoot
+#print axioms LeanStructural.redRunNode_unique
+#print axioms LeanStructural.redRunNode_coordinates_unique
+#print axioms LeanStructural.redRunStart_parent_eq
+#print axioms LeanStructural.redRunStart_incoming_seed_or_longShoot
+#print axioms LeanStructural.redRunEnd_outgoing_classification
+
+-- GreenRunsByStart
+#print axioms LeanStructural.greenRunNode_step_transition
+#print axioms LeanStructural.greenRunNode_step_eq_longShootRaw
+#print axioms LeanStructural.greenRunNode_eq_longShootParentRaw
+#print axioms LeanStructural.greenRunNode_isLongShoot
+#print axioms LeanStructural.greenRunStart_twoAdicVal
+#print axioms LeanStructural.greenRunStart_no_prior_green_step
+#print axioms LeanStructural.greenRunEnd_no_further_green_step
+#print axioms LeanStructural.greenRunNode_interior_longShoot_step
+#print axioms LeanStructural.greenRunNode_exists_of_isLongShoot
+#print axioms LeanStructural.greenRunNode_unique
+#print axioms LeanStructural.greenRunStart_incoming_shortShoot
+#print axioms LeanStructural.greenRunStart_incoming_seed
+#print axioms LeanStructural.greenRunEnd_outgoing_basePower_three
+#print axioms LeanStructural.greenRunEnd_outgoing_basePower_four
+
+-- BlueSeedsTrackRoot
+#print axioms LeanStructural.whorlStep_isSeed_of_isOdd
+#print axioms LeanStructural.bearerOfSeed_whorlStep
+#print axioms LeanStructural.bearerOfSeed_isOdd_of_isSeed
+#print axioms LeanStructural.whorlStep_bearerOfSeed
+#print axioms LeanStructural.whorlStep_injective
+#print axioms LeanStructural.whorlStep_surjective_onto_seeds
+#print axioms LeanStructural.whorlStep_bijection_odd_bearers_seeds
+#print axioms LeanStructural.whorlIterate_isSeed_of_isOdd
+#print axioms LeanStructural.blueSeed_trackRoot_exists
+#print axioms LeanStructural.blueSeed_trackRoot_unique
+#print axioms LeanStructural.blueSeed_trackRoot_bijection
+
+-- OddLineComposition
+#print axioms LeanStructural.redRunCoord_exists
+#print axioms LeanStructural.redRunCoord_unique
+#print axioms LeanStructural.greenRunCoord_exists
+#print axioms LeanStructural.greenRunCoord_unique
+#print axioms LeanStructural.oddLine_composition_exists
+#print axioms LeanStructural.oddLine_composition_unique
+#print axioms LeanStructural.oddLine_composition
+
+-- Range-bounded coverage (OddLineComposition)
+#print axioms LeanStructural.dormantSeed_terminates_zero
+#print axioms LeanStructural.rangeBoundedCoverage_iff_rangeBoundedSurvival
+#print axioms LeanStructural.range_bounded_coverage_implies_all_seeds_terminate
+#print axioms LeanStructural.range_bounded_survival_implies_all_seeds_terminate
+#print axioms LeanStructural.seedTerminatesAtVineWithin_iff_hitsVineWithin
+#print axioms LeanStructural.seedSurvivesSteps_iff_of_mod_eq
+#print axioms LeanStructural.leastBlueSeedRepresentative_exists
+#print axioms LeanStructural.leastRepresentative_survives
+#print axioms LeanStructural.modularRangeBoundedCoverage_iff_rangeBoundedSurvival
+#print axioms LeanStructural.modular_range_bounded_coverage_implies_all_seeds_terminate
+
+-- NoRepeatingLimb
+#print axioms LeanStructural.wordOffset_pos_of_nonempty
+#print axioms LeanStructural.followWord_exact_linear_equation
+#print axioms LeanStructural.eq_zero_of_every_three_pow_dvd
+#print axioms LeanStructural.repeatedFollow_nondecreasing_gaps
+#print axioms LeanStructural.repeatedFollow_nonincreasing_gaps
+#print axioms LeanStructural.repeating_word_forces_fixed_point
+#print axioms LeanStructural.no_repeating_shrinking_or_neutral_word
+#print axioms LeanStructural.eventually_periodic_limb_forces_fixed_point
+#print axioms LeanStructural.no_eventually_periodic_shrinking_limb
+
+-- JointsAndVines
+#print axioms LeanStructural.redToGreenJoint_eq_row
+#print axioms LeanStructural.greenToRedJoint_eq_row
+#print axioms LeanStructural.limbForwardStep_eq_some_longShootRaw
+#print axioms LeanStructural.limbForwardStep_eq_some_shortShootRaw
+#print axioms LeanStructural.greenWalkNode_product_pos
+#print axioms LeanStructural.redWalkNode_product_ge
+#print axioms LeanStructural.greenWalkNode_ge
+#print axioms LeanStructural.coprimeToSix_six_mul_add_one
+#print axioms LeanStructural.coprimeToSix_six_mul_add_five
+#print axioms LeanStructural.coprimeToSix_twelve_mul_add
+#print axioms LeanStructural.greenToRedVineFactor_coprime
+#print axioms LeanStructural.greenToRedContinuingFactor_coprime
+#print axioms LeanStructural.two_mul_pow_three_mul_pos
+#print axioms LeanStructural.three_dvd_two_mul_pow_three_mul
+#print axioms LeanStructural.redToGreenVineJoint_isJoint
+#print axioms LeanStructural.redToGreenContinuingJoint_isJoint
+#print axioms LeanStructural.greenToRed_product_mod_twentyfour
+#print axioms LeanStructural.greenToRedVineJoint_isJoint
+#print axioms LeanStructural.greenToRedContinuingJoint_isJoint
+#print axioms LeanStructural.greenEnd_mod_three
+#print axioms LeanStructural.redEnd_mod_three
+#print axioms LeanStructural.pow_two_odd_exponent_mod_twentyfour
+#print axioms LeanStructural.redToGreenContinuingJoint_lands_on_next_joint
+#print axioms LeanStructural.redEnd_ge_two
+#print axioms LeanStructural.redEnd_isVine_iff
+#print axioms LeanStructural.greenToRedVineJoint_lands_on_vine
+#print axioms LeanStructural.greenToRedContinuingJoint_lands_on_next_joint
+#print axioms LeanStructural.redToGreenJoint_minus_one_factorization
+#print axioms LeanStructural.greenToRedJoint_plus_one_factorization
+#print axioms LeanStructural.redToGreenJoint_outgoing_green_steps
+#print axioms LeanStructural.greenToRedJoint_outgoing_red_steps
+#print axioms LeanStructural.redToGreenJoint_outgoing_vine_iff
+#print axioms LeanStructural.greenToRedJoint_outgoing_vine_iff
+#print axioms LeanStructural.redToGreenJoint_incoming_red_steps
+#print axioms LeanStructural.greenToRedJoint_minus_one_factorization
+#print axioms LeanStructural.greenToRedJoint_incoming_green_steps
+#print axioms LeanStructural.redToGreenJoint_vine_or_continuing
+#print axioms LeanStructural.redToGreenVineJoint_outgoing_factor
+#print axioms LeanStructural.redToGreenContinuingJoint_outgoing_factor
+#print axioms LeanStructural.redToGreenJoint_families_disjoint
+#print axioms LeanStructural.redToGreenVineJoint_injective
+#print axioms LeanStructural.redToGreenContinuingJoint_injective
+#print axioms LeanStructural.greenToRedJoint_outgoing_factor_residue
+#print axioms LeanStructural.greenToRedJoint_vine_or_continuing
+#print axioms LeanStructural.greenToRedVineJoint_outgoing_factor
+#print axioms LeanStructural.greenToRedContinuingJoint_outgoing_factor
+#print axioms LeanStructural.greenToRedJoint_families_disjoint
+#print axioms LeanStructural.greenToRedVineJoint_injective
+#print axioms LeanStructural.greenToRedContinuingJoint_injective
+
+-- FilterLadderResidueGrowth
+#print axioms LeanStructural.layerThree_fortyThree_dies_at_greenVine_fiftySeven
+#print axioms LeanStructural.layerThree_ninetyOne_walks_to_greenToRedJoint_oneSixtyOne
+#print axioms LeanStructural.layerFour_oneGreenStep_nextRed_back_in_family
+#print axioms LeanStructural.layerFour_twoGreenSteps_nextRed_back_in_family
+#print axioms LeanStructural.odd_affine_twoAdicVal_infinite
+#print axioms LeanStructural.sampledRow_five_mul_add_three_hits_every_valuation
+#print axioms LeanStructural.FilterTower.strict_lift_grows_by_modulus
+#print axioms LeanStructural.FilterTower.finite_prefix_has_unbounded_positive_solutions
+#print axioms LeanStructural.FilterTower.strictly_lifting_residue_unbounded
+#print axioms LeanStructural.FilterTower.filterTower_finite_nonempty_infinite_empty
+#print axioms LeanStructural.FilterTower.filterTower_finite_nonempty_infinite_empty_of_every_step
+#print axioms LeanStructural.FilterTower.stabilized_residue_satisfies_all_layers
+
+-- PadicVineLink
+#print axioms LeanStructural.layerOne_three_mod_twentyFour_threeAdicVal_pos
+#print axioms LeanStructural.layerThree_oneGreenStep_threeAdicVal
+#print axioms LeanStructural.layerThree_twoGreenSteps_threeAdicVal
+#print axioms LeanStructural.greenEndpoint_threeAdicVal_pos_of_coprime_mod_one
+#print axioms LeanStructural.oneGreenCycleStep_threeAdicVal_drains
+#print axioms LeanStructural.no_infinite_all_oneGreenCycle_chain
+#print axioms LeanStructural.no_eventual_all_oneGreenCycle_tail
+#print axioms LeanStructural.twoGreenCycleStep_threeAdicVal_drains
+#print axioms LeanStructural.twoGreenCycle_chain_threeAdicVal_bound
+#print axioms LeanStructural.no_infinite_all_twoGreenCycle_chain
+#print axioms LeanStructural.no_eventual_all_twoGreenCycle_tail
+#print axioms LeanStructural.wordFilterTower_finite_prefix_nonempty
+#print axioms LeanStructural.wordFilterTower_empty_of_infinitely_many_nonzero_lifts
+#print axioms LeanStructural.five_adic_orthogonal_to_layerFour_oneGreen
+#print axioms LeanStructural.five_adic_orthogonal_to_layerFour_twoGreen
