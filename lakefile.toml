@@ -1,6 +1,6 @@
 name = "LeanStructural"
 version = "0.1.0"
-defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink"]
+defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink", "ShrinkingSealed", "ThreeSegmentSealed", "FourSegmentSealed", "FiveSixSegmentSealed", "StandsSealedUpTo511", "GreenStartModFiveSealed", "SeedDistanceSealing"]
 
 [[lean_lib]]
 name = "Branching"
@@ -49,3 +49,24 @@ name = "FilterLadderResidueGrowth"
 
 [[lean_lib]]
 name = "PadicVineLink"
+
+[[lean_lib]]
+name = "ShrinkingSealed"
+
+[[lean_lib]]
+name = "ThreeSegmentSealed"
+
+[[lean_lib]]
+name = "FourSegmentSealed"
+
+[[lean_lib]]
+name = "FiveSixSegmentSealed"
+
+[[lean_lib]]
+name = "StandsSealedUpTo511"
+
+[[lean_lib]]
+name = "GreenStartModFiveSealed"
+
+[[lean_lib]]
+name = "SeedDistanceSealing"

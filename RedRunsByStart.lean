@@ -6,8 +6,7 @@ import Vines
 /-!
 # Red Runs by Start: Three-Way Odd Partition and the Maximal Short-Shoot Segment Bijection
 
-Pure `Nat` formalization of `red-runs-by-start-proof.md`
-(sub-site `https://collatz.cumulus-chess.com/plus/#redruns`), in Goldie's botanical naming:
+Pure `Nat` formalization of `red-runs-by-start-proof.md`, in Goldie's botanical naming:
 - **Part A**: every positive odd number is exactly one of a short shoot (`3 mod 4`, red),
   a long shoot (`1 mod 8`, green), or a blue seed (`5 mod 8`).
 - **Part B**: every short shoot lies in exactly one finite maximal red segment, whose start is

@@ -3,8 +3,7 @@ import RedRunsByStart
 /-!
 # Green Runs by Start: The Maximal Long-Shoot Segment Bijection
 
-Pure `Nat` formalization of `green-runs-by-start-proof.md`
-(sub-site `https://collatz.cumulus-chess.com/plus/#greenruns`), in Goldie's botanical naming.
+Pure `Nat` formalization of `green-runs-by-start-proof.md`, in Goldie's botanical naming.
 
 Every long shoot above 1 (`node > 1 ∧ node % 8 = 1`) lies in exactly one finite maximal green
 segment whose start is
