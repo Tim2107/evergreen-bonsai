@@ -1,6 +1,6 @@
 name = "LeanStructural"
 version = "0.1.0"
-defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink", "ShrinkingSealed", "ThreeSegmentSealed", "FourSegmentSealed", "FiveSixSegmentSealed", "StandsSealedUpTo511", "GreenStartModFiveSealed", "SeedDistanceSealing", "PowersOfFiveLadder", "VineJointPairing", "VineJointSizeBound", "JointProfileReconstruction"]
+defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink", "ShrinkingSealed", "ThreeSegmentSealed", "FourSegmentSealed", "FiveSixSegmentSealed", "StandsSealedUpTo511", "GreenStartModFiveSealed", "SeedDistanceSealing", "PowersOfFiveLadder", "VineJointPairing", "VineJointSizeBound", "JointProfileReconstruction", "Rows877Family"]
 
 [[lean_lib]]
 name = "Branching"
@@ -82,3 +82,6 @@ name = "VineJointSizeBound"
 
 [[lean_lib]]
 name = "JointProfileReconstruction"
+
+[[lean_lib]]
+name = "Rows877Family"
