@@ -1,6 +1,6 @@
 name = "LeanStructural"
 version = "0.1.0"
-defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink", "ShrinkingSealed", "ThreeSegmentSealed", "FourSegmentSealed", "FiveSixSegmentSealed", "StandsSealedUpTo511", "GreenStartModFiveSealed", "SeedDistanceSealing", "PowersOfFiveLadder", "VineJointPairing"]
+defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink", "ShrinkingSealed", "ThreeSegmentSealed", "FourSegmentSealed", "FiveSixSegmentSealed", "StandsSealedUpTo511", "GreenStartModFiveSealed", "SeedDistanceSealing", "PowersOfFiveLadder", "VineJointPairing", "VineJointSizeBound"]
 
 [[lean_lib]]
 name = "Branching"
@@ -76,3 +76,6 @@ name = "PowersOfFiveLadder"
 
 [[lean_lib]]
 name = "VineJointPairing"
+
+[[lean_lib]]
+name = "VineJointSizeBound"
