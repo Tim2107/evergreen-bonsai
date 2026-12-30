@@ -1282,4 +1282,145 @@ theorem example_limb_31_41_27 :
   refine ⟨rfl, rfl, ⟨by decide, by decide⟩, rfl, rfl, rfl, rfl,
           ⟨by decide, by decide⟩, rfl, rfl, rfl, rfl, rfl, rfl, ⟨by decide, by decide⟩⟩
 
+/-! ## Section 6: Bidirectional bearer-position identification and R2G1R1 collar sealing -/
+
+/-- A bearer `b` is a **vine-tip** (`isVine b`) iff its planted seed `sprout b`
+    begins immediately with a long shoot (green). -/
+theorem bearer_vineTip_iff_planted_green {b : Nat} (hb_odd : b % 2 = 1) (hb_ge : b ≥ 3) :
+    isVine b ↔ isLongShootSource (sprout b) := by
+  unfold isVine isLongShootSource sprout
+  constructor
+  · intro ⟨_, h3⟩; refine ⟨by omega, by omega, by omega⟩
+  · intro ⟨_, h3, _⟩; exact ⟨hb_odd, by omega⟩
+
+/-- A bearer `b` is a **red bearer** (`b % 3 = 2`) iff its planted seed `sprout b`
+    is immediately a vine (zero shoots). -/
+theorem bearer_red_iff_planted_vine {b : Nat} (hb_odd : b % 2 = 1) :
+    isShortShootSource b ↔ isVine (sprout b) := by
+  unfold isShortShootSource isVine sprout
+  constructor
+  · intro ⟨_, h3⟩; exact ⟨by omega, by omega⟩
+  · intro ⟨_, h3⟩; exact ⟨hb_odd, by omega⟩
+
+/-- A bearer `b` is a **neck** (takes one long shoot straight into a vine, `r = 0`)
+    iff its planted seed `sprout b` takes exactly one short shoot into a long-shoot
+    source (red, then green). -/
+theorem bearer_neck_iff_planted_RG {b : Nat} (hb_odd : b % 2 = 1) (hb_ge : b ≥ 5) :
+    (isLongShootSource b ∧ isVine (longShootRaw b)) ↔
+    (isShortShootSource (sprout b) ∧ isLongShootSource (shortShootRaw (sprout b))) := by
+  unfold isLongShootSource isVine isShortShootSource sprout shortShootRaw longShootRaw
+  constructor
+  · intro ⟨⟨_, h3, _⟩, ⟨_, hv⟩⟩
+    refine ⟨⟨by omega, by omega⟩, ⟨by omega, by omega, by omega⟩⟩
+  · intro ⟨⟨_, h3⟩, ⟨_, hg, _⟩⟩
+    refine ⟨⟨hb_odd, by omega, hb_ge⟩, ⟨by omega, by omega⟩⟩
+
+/-- Helper: inverting a short-shoot run on `2 * x + 1`. If `2 * j + 1` takes `r`
+    short shoots to `y`, then `y = 2 * v + 1` for a unique `v` such that `j`
+    takes `r` short shoots to `v`. -/
+theorem shortShoot_run_reflects_two_mul_add_one {r j y : Nat}
+    (hj_odd : j % 2 = 1)
+    (hpath : ValidDownPath (List.replicate r DownMove.short) (2 * j + 1) y) :
+    ∃ v, y = 2 * v + 1 ∧ v % 2 = 1 ∧
+      ValidDownPath (List.replicate r DownMove.short) j v := by
+  induction r generalizing j with
+  | zero =>
+    cases hpath
+    exact ⟨j, rfl, hj_odd, .nil j⟩
+  | succ k ih =>
+    rw [List.replicate_succ] at hpath
+    cases hpath with
+    | cons hstep hrest =>
+      rcases hstep with ⟨_, hmod3, hmid⟩
+      have hj_mod3 : j % 3 = 2 := by omega
+      have hmid_eq : shortShootRaw (2 * j + 1) = 2 * shortShootRaw j + 1 := by
+        unfold shortShootRaw; omega
+      have hj1_odd : shortShootRaw j % 2 = 1 := by unfold shortShootRaw; omega
+      rw [hmid, hmid_eq] at hrest
+      obtain ⟨v, hv_eq, hv_odd, hv_path⟩ := ih hj1_odd hrest
+      refine ⟨v, hv_eq, hv_odd, ?_⟩
+      rw [List.replicate_succ]
+      exact .cons ⟨hj_odd, hj_mod3, rfl⟩ hv_path
+
+/-- **Bidirectional collar identification (for any `r ≥ 0`, including neck `r = 0`):**
+    A bearer `b ≥ 5` takes a long shoot followed by `r` short shoots into a vine
+    iff its planted seed `sprout b` takes `r + 1` short shoots into a long-shoot
+    (green) source. -/
+theorem bearer_collar_iff_planted_R_succ_G {b r : Nat} (hb_odd : b % 2 = 1) (hb_ge : b ≥ 5) :
+    (isLongShootSource b ∧
+      ∃ v, ValidDownPath (List.replicate r DownMove.short) (longShootRaw b) v ∧ isVine v) ↔
+    (∃ w, ValidDownPath (List.replicate (r + 1) DownMove.short) (sprout b) w ∧
+      isLongShootSource w) := by
+  constructor
+  · intro ⟨⟨_, hb3, _⟩, v, hv_path, hv_odd, hv3⟩
+    have hpath := collar_planting_reaches_two_vine_add_one hb_odd hb3 hb_ge rfl hv_path
+    refine ⟨2 * v + 1, hpath, ?_⟩
+    have hv_ge3 : v ≥ 3 := by omega
+    unfold isLongShootSource
+    omega
+  · intro ⟨w, hpath, hw_odd, hw3, _⟩
+    rw [List.replicate_succ] at hpath
+    cases hpath with
+    | cons hstep hrest =>
+      rcases hstep with ⟨_, hsp3, hmid⟩
+      have hb3 : b % 3 = 1 := by unfold sprout at hsp3; omega
+      have hj_odd : longShootRaw b % 2 = 1 := by unfold longShootRaw; omega
+      have hmid_eq : shortShootRaw (sprout b) = 2 * longShootRaw b + 1 := by
+        unfold sprout shortShootRaw longShootRaw; omega
+      rw [hmid, hmid_eq] at hrest
+      obtain ⟨v, hv_eq, hv_odd, hv_path⟩ := shortShoot_run_reflects_two_mul_add_one hj_odd hrest
+      refine ⟨⟨hb_odd, hb3, hb_ge⟩, v, hv_path, hv_odd, ?_⟩
+      omega
+
+/-- Every marked bearer `139 + 486 * j` is a collar with final red run `r = 1`:
+    `139 + 486 j →G 185 + 648 j →R 123 + 432 j` (vine), and its sprout is the
+    `R₂G₁R₁` seed `557 + 1944 j`. -/
+theorem marked_bearer_is_collar (j : Nat) :
+    isLongShootSource (rows877Bearer j) ∧
+    longShootRaw (rows877Bearer j) = 185 + 648 * j ∧
+    shortShootRaw (185 + 648 * j) = 123 + 432 * j ∧
+    isVine (123 + 432 * j) ∧
+    sprout (rows877Bearer j) = 557 + 1944 * j := by
+  unfold rows877Bearer isLongShootSource longShootRaw shortShootRaw isVine sprout
+  refine ⟨⟨by omega, by omega, by omega⟩, by omega, by omega, ⟨by omega, by omega⟩, by omega⟩
+
+/-- The `R₂G₁R₁` stand starting at `557 + 1944 i` has collar `247 + 864 i`,
+    green-to-red joint `329 + 1152 i`, and vine `219 + 768 i`. -/
+theorem r2g1r1_stand_collar (i : Nat) :
+    shortShootRaw (557 + 1944 * i) = 371 + 1296 * i ∧
+    shortShootRaw (371 + 1296 * i) = 247 + 864 * i ∧
+    isLongShootSource (247 + 864 * i) ∧
+    longShootRaw (247 + 864 * i) = 329 + 1152 * i ∧
+    shortShootRaw (329 + 1152 * i) = 219 + 768 * i ∧
+    isVine (219 + 768 * i) := by
+  unfold shortShootRaw isLongShootSource longShootRaw isVine
+  refine ⟨by omega, by omega, ⟨by omega, by omega, by omega⟩, by omega, by omega, ⟨by omega, by omega⟩⟩
+
+/-- **Collar-intersection recovery of the 4-step exchange:**
+    Intersecting the `R₂G₁R₁` collar family `247 + 864 i` with the marked-bearer
+    family `139 + 486 j` holds iff `i = 9 k + 1` and `j = 16 k + 2` for some `k`. -/
+theorem r2g1r1_collar_meets_marked_bearer_iff (i j : Nat) :
+    247 + 864 * i = rows877Bearer j ↔ ∃ k, i = 9 * k + 1 ∧ j = 16 * k + 2 := by
+  unfold rows877Bearer
+  constructor
+  · intro h
+    refine ⟨i / 9, ?_, ?_⟩ <;> omega
+  · rintro ⟨k, rfl, rfl⟩
+    omega
+
+/-- **Complete pure-limb self-graft sealing of the `R₂G₁R₁` stand:**
+    No node on the `R₂G₁R₁` limb for index `i` can plant the seed `557 + 1944 i`
+    of the same limb:
+    - the collar `247 + 864 i` never equals `139 + 486 i` (in particular `9 k + 1 ≠ 16 k + 2`),
+    - the vine `219 + 768 i` plants a green-start seed (`1 mod 3`), never a red-start seed,
+    - the three red bearers `557 + 1944 i`, `371 + 1296 i`, `329 + 1152 i` plant vines (`0 mod 3`). -/
+theorem r2g1r1_stand_sealed (i : Nat) :
+    sprout (247 + 864 * i) ≠ 557 + 1944 * i ∧
+    sprout (219 + 768 * i) % 3 = 1 ∧
+    isVine (sprout (557 + 1944 * i)) ∧
+    isVine (sprout (371 + 1296 * i)) ∧
+    isVine (sprout (329 + 1152 * i)) := by
+  unfold sprout isVine
+  refine ⟨by omega, by omega, ⟨by omega, by omega⟩, ⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩
+
 end LeanStructural
