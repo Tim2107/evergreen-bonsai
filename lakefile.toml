@@ -1,6 +1,6 @@
 name = "LeanStructural"
 version = "0.1.0"
-defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink", "ShrinkingSealed", "ThreeSegmentSealed", "FourSegmentSealed", "FiveSixSegmentSealed", "StandsSealedUpTo511", "GreenStartModFiveSealed", "SeedDistanceSealing", "PowersOfFiveLadder", "VineJointPairing", "VineJointSizeBound", "JointProfileReconstruction", "Rows877Family", "Rows877Returns", "InverseRowsAndSymmetry"]
+defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink", "ShrinkingSealed", "ThreeSegmentSealed", "FourSegmentSealed", "FiveSixSegmentSealed", "StandsSealedUpTo511", "GreenStartModFiveSealed", "SeedDistanceSealing", "PowersOfFiveLadder", "VineJointPairing", "VineJointSizeBound", "JointProfileReconstruction", "Rows877Family", "Rows877Returns", "InverseRowsAndSymmetry", "SameShapePlantingDistances"]
 
 [[lean_lib]]
 name = "Branching"
@@ -91,3 +91,6 @@ name = "Rows877Returns"
 
 [[lean_lib]]
 name = "InverseRowsAndSymmetry"
+
+[[lean_lib]]
+name = "SameShapePlantingDistances"
