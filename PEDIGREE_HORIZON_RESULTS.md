@@ -33,3 +33,24 @@ PedigreeHorizon.lean imports PedigreeRows and has 42 theorems. It builds with wa
 
 - Pages 5–10 of The-pedigree-horizon.pdf could not be read.
 - The arbitrary-length construction and the converse for limbs containing long shoots are not proved in Lean.
+
+## Uploaded PDF: pages 5–10
+
+The uploaded file is The-pedigree-horizon.pdf, 10 pages, 149,130 bytes. It is saved as pdfs/The-pedigree-horizon.pdf with a text copy beside it. Pages 1–4 agree with the builder source read earlier. No error was found on any page.
+
+| Page | Content | Verdict |
+|---|---|---|
+| 5 | A complete finite test: one ternary residue carried through the plantings, the transfer rule, and keeping the longer reading. | Correct. The comparison is sufficient because varying the earlier seed reaches every further ternary digit, and the binary conditions are independent. Checked against the recovered checker. Not formalized. |
+| 6 | How long an earlier limb matters; if every full profile contains a long shoot and each consecutive pair fits, the whole finite path fits; final rows form one residue progression with spacing 2^a · 3^(h−(n+1)). | Correct. The spacing formula matched the checker on 1,191 paths. The converse follows by induction from page 5: a profile with a long shoot supplies at least as many digits as the preceding profile passes on. Not formalized. |
+| 7 | For every length at least three, a circular order whose shorter consecutive parts all occur, with one bearer position per neighbouring pair, but the whole order cannot occur. Seven-limb example. | Correct. The six seeds 3,797,965, 20,255,813, 36,010,333, 455,241,733, 2,427,955,909, 12,949,098,181 follow the stated profiles and plantings. The sixth vine 17,265,464,241 plants 69,061,856,965, whose first long shoot gives the vine 92,082,475,953. Digit count 11 − 9 = 2. In Lean. |
+| 8 | Construction keeping two paths side by side, with the update rules. | Correct. The update formulas preserve the linear comparison, and the division for the new offset is exact by the chosen residues. The preservation steps are in Lean. |
+| 9 | Waiting for the next vine always ends; the final residue forces the contradiction. | Correct. The three updates of d = offset − multiplier + 1 are as stated; d starts at 2 and stays nonzero. A long shoot on the planted path cannot make d zero, and planting gives a value 6 modulo eight. Once both paths take short shoots, d is replaced by 2d/3, so a nonzero d strictly decreases. The postponement caused by avoiding a second GRG happens at most once in a wait. The final residue argument is correct. The update identities, the nonzero facts, the descent and the final contradiction are in Lean. The global induction that every wait ends, and the uniqueness of the bearer positions for arbitrary length, are not in Lean. |
+| 10 | Every shorter consecutive part fits, including parts that wrap around; a list that passes the shape requirements around one lap can repeat any finite number of laps; the example GGRG, RR, G, GGRG repeats but has fixed value 811/4015. | Correct. The seeds 44,749, 238,661, 424,285, 2,262,853 and the route formula (4096x − 811)/81 were confirmed earlier. That the fixed value is not a natural number is in Lean. The wrapping argument is correct by page 5, since each vine-tip planting into a long start contributes only the digit that long start already requires. |
+
+## Lean after the upload
+
+PedigreeHorizonProofs.lean imports PedigreeHorizon and has 20 theorems. It builds with warnings as errors, uses pure Nat, no Mathlib, no sorry and no native_decide. All 20 theorems use only standard axioms or none.
+
+Now proved in general in Lean: the parallel comparison steps, the three updates of the separation quantity, that it stays nonzero, the strict descent during a wait of short shoots on both paths, the final residue contradiction, and the generalized three-limb exclusion.
+
+Still only checked numerically or by reading: the page 5 transfer test in full, the induction that every finite path of profiles containing a long shoot fits, the termination of every wait as a global statement, the uniqueness of bearer positions for arbitrary length, and that every shorter consecutive part, including wrapped parts, fits for every length.
