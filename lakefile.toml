@@ -1,6 +1,6 @@
 name = "LeanStructural"
 version = "0.1.0"
-defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink", "ShrinkingSealed", "ThreeSegmentSealed", "FourSegmentSealed", "FiveSixSegmentSealed", "StandsSealedUpTo511", "GreenStartModFiveSealed", "SeedDistanceSealing", "PowersOfFiveLadder", "VineJointPairing", "VineJointSizeBound", "JointProfileReconstruction", "Rows877Family", "Rows877Returns", "InverseRowsAndSymmetry", "SameShapePlantingDistances", "RepeatedShootColoursAcrossLimbs", "JointPassageOrder", "DoublingShortfallKnots", "SegmentShortfallRules", "CrestSpacingRules", "MatchingPathGaps", "LimbAlignmentGaps", "SisterSeedDigits", "JointPrimeDimensions", "JointIndependence", "SisterSeedFamily", "HiddenPlanting", "BearerPositions", "BearerPositionProofs", "OneMoreNineteen", "LimbReadings", "ThroughPlanting"]
+defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink", "ShrinkingSealed", "ThreeSegmentSealed", "FourSegmentSealed", "FiveSixSegmentSealed", "StandsSealedUpTo511", "GreenStartModFiveSealed", "SeedDistanceSealing", "PowersOfFiveLadder", "VineJointPairing", "VineJointSizeBound", "JointProfileReconstruction", "Rows877Family", "Rows877Returns", "InverseRowsAndSymmetry", "SameShapePlantingDistances", "RepeatedShootColoursAcrossLimbs", "JointPassageOrder", "DoublingShortfallKnots", "SegmentShortfallRules", "CrestSpacingRules", "MatchingPathGaps", "LimbAlignmentGaps", "SisterSeedDigits", "JointPrimeDimensions", "JointIndependence", "SisterSeedFamily", "HiddenPlanting", "BearerPositions", "BearerPositionProofs", "OneMoreNineteen", "LimbReadings", "ThroughPlanting", "PedigreeRows"]
 
 [[lean_lib]]
 name = "Branching"
@@ -145,3 +145,6 @@ name = "LimbReadings"
 
 [[lean_lib]]
 name = "ThroughPlanting"
+
+[[lean_lib]]
+name = "PedigreeRows"
