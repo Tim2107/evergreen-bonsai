@@ -42,3 +42,42 @@ ChatGPT asked: "Does your hint say anything about the factor left after strippin
 
 lean_structural/BearerPositions.lean imports HiddenPlanting: 17 theorems.
 Pure Nat, 0 sorry, no native_decide, 0 warnings. Axioms: only propext, Classical.choice, Quot.sound, or none.
+
+## Uploaded 15-page PDF (Bearer-positions.pdf)
+
+The PDF has 15 pages. Pages 1 to 4 agree with the builder source recovered earlier: the collar example and 157,883,904 = 3^8 · 2^9 · 47; the two-end test and the G2 R2 example at 901; the circle labels; and the family modulo 35. The only differences are extraction of superscripts in the text layer. The footer now reads 15.
+
+### Verdicts by page
+
+| Page | Content | Verdict |
+|---|---|---|
+| 1 | Collar at 31, integer 157,883,904 = 3^8 · 2^9 · 47. | Holds, same as the recovered source. |
+| 2 | Two-end test. G2 R2 at 901: counts choose the last shoot, remaining factor 95, real input 1,067, vine plants 2,845. | Holds. |
+| 3 | Circle labels. Exact closure at a gap is equivalent to M dividing B − A when M > 0. Labels move by 2(z − 1)/3 or 4(z − 1)/3. | Holds. The rotation check passed on 14,954 gaps. The equivalence itself is argued on the page and is not formalized. |
+| 4 | Family modulo 35, label runs, G5 R7 G5 R1 table. | Holds, as checked earlier. |
+| 5 | 120 first orders. Modulo 25, exactly 25 orders have M5 ≡ 4. Modulo eleven table for the five rotation rows. Only 30124 and 30412 pass both tests. | Holds. The modulo eleven table matches exactly: 01243 gives 6, 6, 5, 3, 0; 01324 gives 3, 4, 4, 3, 5; 02134 gives 2, 4, 10, 5, 3; 02341 gives 3, 9, 1, 9, 5; 04123 gives 4, 4, 6, 7, 0. |
+| 6 | For every refinement, Fq(x) ≡ x + qh modulo 5q. For 30124 and 30412, Fq(x) ≡ x + 5q(2x + 4) modulo 25q. Direct composition gives 51x + 100 modulo 125. | Holds at the checked depths. Both orders give 51x + 100 modulo 125. The lifting argument is written on the page; the checker tests one refinement per order at depths 1, 2 and 3. |
+| 7 | Joining: replace each planting except the last by R(2N−1) G1 R(2N−1) G1. For both surviving orders the joined route is x + 5N modulo 25N. For N = 5 the shift is 25 modulo 125. | Holds. Joined routes give x + 25 modulo 125 and x + 125 modulo 625. Lean: joined_shift_25_mod_125, joined_shift_nonzero. |
+| 8 | Neck and collar: prefix Ra G4N Rb with a + b a multiple of 10N. Identity R^(a−1)(G(w)) + 1 = (R^a(s) + 1)/2. | Holds. The identity holds for the tested bearers and a = 1..5. Initial red lengths 1, 2, 3 and 7 keep the joined shift x + 25 modulo 125. Lean: bearer_green_relation, red_halves_cleared. |
+| 9 | 2,498 segments, green total 3,955,299,938,529,998, red total 2,806,329,967,068,752, shoots 6,761,629,905,598,750, doublings 10,716,929,844,128,750, excess between 8.24·10^−11 and 8.25·10^−11, shift 3,125 modulo 15,625. Retained plantings: F(x) − x ≡ 5N[(2 + 3r)x + 4 − r − 3s] modulo 25N. | Holds. The totals match the checker once the base shoots are included. The retained-planting formula matched 862 subsets at depths 1 and 2. Lean: large_segment_count. |
+| 10 | Threshold. Bmin = 2^r(4^g − 3^g) + 3^g(3^r − 2^r), half-width (4^g − 3^g)(3^r − 2^r). Table of six orders of two greens and two reds. M = 175, half-width 35. | Holds. Extremes and half-width matched for all g, r ≤ 5. The table matches: 73, 85, 101, 103, 119, 143. Lean: swap_raises_loss, two_two_loss_range, two_two_losses_mod_35, two_two_losses_mod_175, odd_losses_gap. |
+| 11 | Hidden 15 greens and 18 reds, outside seven greens, one red, planting. Only odd B in range is 555,753,408,043,525,113, and B − 3^32 = 2^3 · 69,237,548,481,834,159. Insertions of length 3,433,941,554,912,820. | Holds. The last hidden shoot needs three doublings. Both multipliers to that insertion length are 1 modulo M. Lean: last_hidden_shoot_three_doublings. |
+| 12 | Grouped shoots. Bmin = 3^h − 2^h, half-width (2^j − 1)(3^(h−1) − 2^(h−1)). 23 hidden shoots, 21 extra doublings, upper limit 131,604,143,037,282,329, required residue 210,193,155,637,614,580. Count 1,052,049,481,860. | Holds. The required residue exceeds the upper limit, so no loss is available. Lean: grouped_divider_count. |
+| 13 | For every h ≥ 1, j ≥ 1, choose prime p > (2^j − 1)(3^h − 2^h) and L. Outside path R(L−h) (G(L−1) R1)^(j+2) P. Then 2^(h−1)(2^j − 1) ≤ C ≤ (2^j − 1)(3^h − 2^h) < p. Example h = 4, j = 2, p = 197, 24 ≤ C ≤ 195. | Holds. The bounds on C matched for h ≤ 6 and j ≤ 4, and the checker's modular tail tests passed. The outside path is essential, as the page says. Lean: page13_bounds. |
+| 14 | Short visible part: if 6 · 3^k (Q − 1) > (n − k) Q, at most one completion. Visible counts 45 and 53 for the two totals. | Holds. Both inequalities hold with the rational lower bounds 5.51·10^−12 and 8.24·10^−11. Lean: visible_counts. |
+| 15 | Reproduction and scope. The label test is exact for each given circle; pure limbs still need zero excluded at the full denominator for every circle. | Consistent. |
+
+No errors were found in the 15 pages.
+
+### General claims
+
+- Circle-label rule: checked computationally on 14,954 gaps; the written equivalence is on page 3 and is not in Lean.
+- Extra factor of five and the joined exclusion of all 120 orders: the displayed congruences hold at the checked depths, and the page gives the lifting proof. Lean proves that the joined shift 5N is nonzero modulo 25N.
+- Neck and collar: the identity and the preserved shift hold in the checks. Lean proves the cleared green relation and the red step.
+- Threshold (4^g − 3^g)(3^r − 2^r): the extremes and the half-width hold for all tested counts. Lean proves the gap of at least 2m between distinct odd losses modulo an odd m, which is the separation step.
+- Pages 12 to 14: the grouped bounds, the prime construction and the visible-part condition hold in the checks.
+
+## Lean added
+
+lean_structural/BearerPositionProofs.lean imports BearerPositions: 15 theorems. Together with BearerPositions, 32 theorems.
+Pure Nat, 0 sorry, no native_decide, 0 warnings. Axioms: only propext, Classical.choice, Quot.sound, or none.
