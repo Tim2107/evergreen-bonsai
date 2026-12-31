@@ -1,6 +1,6 @@
 name = "LeanStructural"
 version = "0.1.0"
-defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink", "ShrinkingSealed", "ThreeSegmentSealed", "FourSegmentSealed", "FiveSixSegmentSealed", "StandsSealedUpTo511", "GreenStartModFiveSealed", "SeedDistanceSealing", "PowersOfFiveLadder", "VineJointPairing", "VineJointSizeBound", "JointProfileReconstruction", "Rows877Family", "Rows877Returns", "InverseRowsAndSymmetry", "SameShapePlantingDistances", "RepeatedShootColoursAcrossLimbs", "JointPassageOrder", "DoublingShortfallKnots", "SegmentShortfallRules", "CrestSpacingRules", "MatchingPathGaps", "LimbAlignmentGaps", "SisterSeedDigits", "JointPrimeDimensions", "JointIndependence", "SisterSeedFamily", "HiddenPlanting"]
+defaultTargets = ["Branching", "Rulers", "Vines", "LimbWords", "BearerRule", "Spacing", "NoSingleLimbLoop", "VerifyStructural", "RedRunsByStart", "GreenRunsByStart", "BlueSeedsTrackRoot", "OddLineComposition", "NoRepeatingLimb", "JointsAndVines", "FilterLadderResidueGrowth", "PadicVineLink", "ShrinkingSealed", "ThreeSegmentSealed", "FourSegmentSealed", "FiveSixSegmentSealed", "StandsSealedUpTo511", "GreenStartModFiveSealed", "SeedDistanceSealing", "PowersOfFiveLadder", "VineJointPairing", "VineJointSizeBound", "JointProfileReconstruction", "Rows877Family", "Rows877Returns", "InverseRowsAndSymmetry", "SameShapePlantingDistances", "RepeatedShootColoursAcrossLimbs", "JointPassageOrder", "DoublingShortfallKnots", "SegmentShortfallRules", "CrestSpacingRules", "MatchingPathGaps", "LimbAlignmentGaps", "SisterSeedDigits", "JointPrimeDimensions", "JointIndependence", "SisterSeedFamily", "HiddenPlanting", "BearerPositions"]
 
 [[lean_lib]]
 name = "Branching"
@@ -130,3 +130,6 @@ name = "SisterSeedFamily"
 
 [[lean_lib]]
 name = "HiddenPlanting"
+
+[[lean_lib]]
+name = "BearerPositions"
