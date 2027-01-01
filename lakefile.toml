@@ -178,3 +178,6 @@ name = "PlantingHorizonPages"
 
 [[lean_lib]]
 name = "TrunkReachCounts"
+
+[[lean_lib]]
+name = "LineageTransferCounts"
