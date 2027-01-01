@@ -175,3 +175,6 @@ name = "SectionLevelCounts"
 
 [[lean_lib]]
 name = "PlantingHorizonPages"
+
+[[lean_lib]]
+name = "TrunkReachCounts"
