@@ -154,3 +154,6 @@ name = "PedigreeHorizon"
 
 [[lean_lib]]
 name = "PedigreeHorizonProofs"
+
+[[lean_lib]]
+name = "CircleMarksAndAxilOrder"
