@@ -172,3 +172,6 @@ name = "PlantingHorizonFactors"
 
 [[lean_lib]]
 name = "SectionLevelCounts"
+
+[[lean_lib]]
+name = "PlantingHorizonPages"

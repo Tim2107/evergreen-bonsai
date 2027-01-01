@@ -1,6 +1,6 @@
 # Shared factors across plantings: results
 
-Source: the continuation of the shared conversation, the stored builder sources of the 18-page note, and the stored checker. The finished PDF itself is not on disk.
+Source: the continuation of the shared conversation, the stored checker, and the full 18-page note.
 
 Module: `PlantingHorizonFactors.lean`. 59 theorems. Pure natural numbers, no Mathlib, no `sorry`, no `native_decide`. It builds with warnings as errors. 57 theorems depend on no axioms. `two_gap_split` uses `propext`. `below_seven_forty_five_not_split` uses `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -33,13 +33,39 @@ Module: `PlantingHorizonFactors.lean`. 59 theorems. Pure natural numbers, no Mat
 | GRRP, RGRP and RRGGP have six reds and three plantings, ten shoots, modulus 989,527. Seed 36,548,819,365 goes to 649,023,943,045, shift 460,341 modulo 989,527. Insertions G_10 and R_1260 preserve the shift. | Confirmed. The seed, the image and the shift are in Lean, as are the two insertion identities. |
 | The four unrestricted categories remain open. | Consistent. Nothing in this share seals those categories in general. |
 
-## Pages not read
+## Full 18-page note
 
-The finished note has 18 pages. The stored builder contains pages 1–8, and the inserted pages that the finished note numbers 11–14. A later edit renumbers the earlier pages 11–14 to 15–18. Those earlier pages, and pages 9–10, are not in the stored sources. The PDF is not on disk.
+All 18 pages were read. Pages 1–8 and 11–14 agree with the earlier checks. No numerical difference was found. Page 2 uses the corrected wording “J after A minus A after J”.
 
-Unread pages: 9, 10, 15, 16, 17, 18.
+New module: `PlantingHorizonPages.lean`. 17 theorems. Pure natural numbers, no `sorry`, no `native_decide`. It builds with warnings as errors. Axioms are only `propext`, `Classical.choice` and `Quot.sound`, or none.
 
-The closing message recommends pages 11–14, which are the recovered two-gap and whole-lap pages.
+### Previously unread pages
+
+| Claim | Verdict |
+|---|---|
+| Page 9: for any finite list of positive moduli, any positive number of laps and any of the four categories, there are routes and positive seeds that reproduce those shapes for that many laps and leave the seed unchanged modulo every listed modulus. A higher power of a chosen prime greater than three can still exclude closure. | Consistent on paper. The construction chooses a green period from the checklist and raises the detecting power. |
+| Page 9: multiplying the green period by p adds exactly one factor of p to 4^s − 3^s. | Confirmed for the scanned primes 5, 7, 11 and 61 and periods below 40. The binomial argument is consistent on paper. |
+| Page 10: transferring k s greens, with k from 0 through p − 1, gives shift congruent to −4 k w modulo p^(h+1). The composite shift is −4w times the sum of the chosen k. If that sum is nonzero modulo p, closure is impossible in every order. | Consistent on paper. For p = 7 and s = 2, the offsets 0 through 6 give shifts 0, 35, 21, 7, 42, 28 and 14 modulo 49, matching −4kw. |
+| Page 10: offsets 1, 2 and 3 sum to 6, so no order closes. Offsets 1, 2 and 4 sum to 7, and pages 11–12 use a second test. | Confirmed: 6 is nonzero modulo 7, and 7 is zero modulo 7. |
+| Page 15: a positive seed can be chosen so that the requested laps stay integral, agree modulo the checklist and modulo eight, and determine the unused endings. | Consistent on paper. |
+| Page 15: the unused ending after initial reds followed by a green is one green and one fewer red, using R(P(x)) = 2G(x) + 1 and R(2y + 1) = 2R(y) + 1. | The first identity holds on the checked odd inputs. The ending rule is consistent on paper. |
+| Page 16: checklist 2^8, 3^4 and 7, three laps, s = 2, T = 14, L = 42. The shift is 35 modulo 49. Seed digits are 72, 205, 206 and 473. Shifts modulo 256 and 81 are 0. The three separate shifts modulo 49 are 35, and all three in order shift by 7. | Confirmed with the stored witness routine. |
+| Page 16: checklist 61, s = 15, T = 915, L = 3,660. Each route shifts by 122 modulo 3,721, and all three give 366. Every shift vanishes modulo 61. | Confirmed by modular evaluation. |
+| Page 17: the three displayed routes have 664,552 travelled shoots and 1,053,290 doublings, multiplier strictly between 1 and 1.0002, and shift 35 modulo 49. | Confirmed and in Lean. |
+| Page 17: the ratio of the green and red padding steps is irrational, so the multiplier can be brought arbitrarily close to one from above. | The irrationality is confirmed: a positive power of 4/3 cannot equal a positive power of 3/2, because one side is even and the other odd. That obstruction is in Lean. The density argument is consistent on paper. |
+| Page 18: the table of sufficient exclusion conditions, and the checker options including `--transfers 14 2 4 8`. | Consistent with the earlier checks. The stored initial checker still lacks `--transfers`, and it has `--collars` rather than `--collar`, with no `--tail`. |
+| Page 4: 148 choices for the later change, then 103 of the 147 remaining places for shorts. | Confirmed. |
+| Page 14: the 25 limbs have 700 shoots and 50 reds. | Confirmed. |
+
+### General arguments
+
+| Argument | Status |
+|---|---|
+| Colour test | The power signs modulo 61 are in Lean, and a ratio whose 30th power is −1 cannot be congruent to −1. The geometric comparison of the two swaps remains on paper. |
+| gcd(4^T − 3^T, 4^s − 3^s) = 4^gcd(T,s) − 3^gcd(T,s) | The subtraction identity and the fact that 3^b is coprime to 4^b − 3^b are in Lean. The Euclidean step is in Lean under the explicit hypothesis that multiplying by 3^b does not change the common divisor. The full identity for every pair of exponents is still not closed in Lean. |
+| Cancellation step giving 16u + 729v | The split follows in Lean once the two positive divisible summands are given. The derivation that cancellation produces those summands remains on paper. |
+| Whole-lap rotation | Only the last comparison is in Lean: if B ≤ K and B ≠ K then B < K. The rotation that produces the inequalities remains on paper. |
+
 
 ## Earlier open items
 
