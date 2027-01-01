@@ -1,6 +1,6 @@
 # Trunk reaches and upper arrivals: results
 
-Source: the continuation of the shared conversation, the stored checker, and the stored builder sources of the trunk-reach note. The finished PDF is not on disk.
+Source: the continuation of the shared conversation, the stored checker, and the stored builder sources of the trunk-reach note. The finished PDF is now on disk and all 12 pages were read.
 
 Module: `TrunkReachCounts.lean`. 16 theorems. Pure natural numbers, no Mathlib, no `sorry`, no `native_decide`. It builds with warnings as errors. All 16 theorems depend on no axioms.
 
@@ -24,11 +24,19 @@ The general term used here is reach, and the intervals between successive member
 | Start 75 in reach 2 gives 59,049 distinct members of reach 32 and 59,049 distinct two-red vine arrivals in reach 115. | The reach arithmetic is confirmed: ten repetitions of three reaches move reach 2 to reach 32, and 83 further reaches give 115. The 59,049 constructions themselves were not rerun here. |
 | The construction preserves connection status in both directions, so an independent argument is still needed to show that enough slots are connected to the trunk. | Consistent on paper. |
 
-## Pages not read
+## Pages read later
 
-The finished note Trunk-reaches.pdf is not on disk. The stored builder shows a 12-page note after two insertions. Builder sources were recovered for pages 5 through 12. Pages 1 through 4 were not stored.
+All 12 pages of Trunk-reaches.pdf were read. Pages 5 through 12 agree with the earlier checks. No difference was found in the two-red construction, the 27 slots, the gap \(N\ge k+2+81h\), or the excluded levels 4, 9, 14, 26, 38 and 50.
 
-Unread pages: 1, 2, 3 and 4.
+| Page | Verdict |
+|---|---|
+| 1. Only a red shoot enters a trunk reach directly from above, from the next reach. The parent is \(6u-1\), with \(\lceil(2A+1)/3\rceil\le u\le A\), and there are \(\lceil A/3\rceil\) such slots. | Confirmed for reaches 0 through 7. The counts are in the new module for reaches 0 through 3. |
+| 2. Seven arrivals of reach 2, and the shared ancestry through 91 for 63, 71 and 83. The path from 91 rises to 3,077. | Confirmed. |
+| 3. The third later sister gives \(P^3(p)=64p+21\) and \(R(P^3(p))=64y+35\), three reaches later, with the same grandparent. | Confirmed on the displayed family from 85, and the shift identity is in the new module. |
+| 4. Complete two-red limbs have bearers \(49+54j\), seeds \(197+216j\), and vines \(87+96j\). The residue 87 is not enough by itself: the parent of 87 is 131, in the same reach. | Confirmed. |
+| 5–12. Coverage construction, chosen reach, distinct slots, forced counts, level exclusions, and the remaining task. | Agree with the earlier note. The remaining task is still to find an independent route to 1 for enough of the vines \(87+96j\). |
+
+Unread pages: none.
 
 ## Earlier open items
 

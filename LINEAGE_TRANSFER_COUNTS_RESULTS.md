@@ -1,6 +1,6 @@
 # Lineage transfers and the slot subdivision: results
 
-Source: the continuation of the shared conversation and the stored builder sources of the lineage-transfer note. The finished PDF and the checker are not on disk.
+Source: the continuation of the shared conversation and the stored builder sources of the lineage-transfer note. The finished PDF is now on disk and all 9 pages were read. The checker is still not on disk.
 
 Module: `LineageTransferCounts.lean`. 36 theorems. Pure natural numbers, no Mathlib, no `sorry`, no `native_decide`. It builds with warnings as errors. Every theorem depends only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`, or on no axioms.
 
@@ -29,11 +29,20 @@ Module: `LineageTransferCounts.lean`. 36 theorems. Pure natural numbers, no Math
 | Page 8 construction: plant 1 exactly (n=2\cdot 3^h) times, write (w-1=3^h s), with (s\equiv 2\pmod 3) and exactly two factors of two, and (s=4(4^{2\cdot 3^h}-1)/3^{h+1}). Then (h) green shoots give the rooted vine (v=1+4^h s), which is 9 modulo 24. | Confirmed for (h=2) through 7. This witness is not the family (2\cdot 4^h+1). |
 | After subtracting one, the first path has even type-2 counts from (2h+2) down to 4. The other path starts with counts 1 and 2, the next step divides by sixteen, and later steps divide by four, giving odd counts. The counts cannot match, so no uniform bound on direct meetings follows. | The counts are confirmed for (h=2) through 7. The conclusion that a fixed horizon cannot force a direct meeting is consistent on paper, and it does not rule out an adaptive horizon. |
 
-## Pages not read
+## Pages read later
 
-The finished note is described as 9 pages. Builder sources were recovered for pages 1 through 5 and page 8. Pages 6, 7 and 9 were not stored. The checker is not on disk.
+All 9 pages of Lineage-transfers.pdf were read. Pages 1 through 5 and page 8 agree with the earlier checks. No difference was found in the slot table, the three rules, the page 3 rows, the worked row, or the horizon construction.
 
-Unread pages: 6, 7 and 9.
+| Page | Verdict |
+|---|---|
+| 4. Seven routes, assuming only vine tripling. | Confirmed. Each route starts earlier, ends at the stated target, and every operation is legal on the whole progression. The seven routes use vine tripling 37 times and contain 145 operations. Both counts are in the new module. |
+| 6. Green tripling implies vine tripling, by \(v\to 6v+1\to 3v\). The intermediate members are \(4v+1\), \(16v+3\), \(24v+5\), \(6v+1\), \(8v+1\), \(32v+3\), \(48v+5\), \(12v+1\) and \(3v\). | Confirmed and in the new module. Since vine tripling is sufficient by page 4, green tripling is sufficient. |
+| 7. Bearers \(49+54j\) plant complete two-red limbs ending at \(87+96j\), and the other route ends at \(261+288j\). | Confirmed. This family satisfies vine tripling, but it does not give the rule for every rooted vine. |
+| 9. Four conditional tables: both neighbours, 4 rows, period 24, 15 operations; vine tripling, 7 rows, period 36, 145 operations; left neighbour, 8 rows, period 72, 148 operations; right neighbour, 58 rows, period 3,888, 796 operations. | The vine table is confirmed from page 4. The both-neighbours table is not printed; page 3 has four rows, but its 15 operations were not recounted. The eight green rows and the 58 planting rows are not printed, and the checker is not on disk, so those two tables are consistent on paper only. |
+
+The prescribed-side rule is not stated in this note. From the neighbour positions, a planted seed that is 2 modulo 3 has a vine on its left, and a planted seed that is 1 modulo 3 has a vine on its right. A seed that is 0 modulo 3 is a blind bud, and neither neighbour is a vine. Those residue facts are confirmed and in the new module. The induction claim that a smallest missing member fails on that side is still consistent on paper only.
+
+Unread pages: none.
 
 ## Earlier open items
 
