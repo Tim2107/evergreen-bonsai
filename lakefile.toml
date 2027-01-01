@@ -166,3 +166,6 @@ name = "SisterLineageFactors"
 
 [[lean_lib]]
 name = "SisterLineageProofs"
+
+[[lean_lib]]
+name = "PlantingHorizonFactors"
