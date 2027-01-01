@@ -169,3 +169,6 @@ name = "SisterLineageProofs"
 
 [[lean_lib]]
 name = "PlantingHorizonFactors"
+
+[[lean_lib]]
+name = "SectionLevelCounts"
