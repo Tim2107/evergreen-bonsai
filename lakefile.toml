@@ -163,3 +163,6 @@ name = "TwoExceptionWindows"
 
 [[lean_lib]]
 name = "SisterLineageFactors"
+
+[[lean_lib]]
+name = "SisterLineageProofs"

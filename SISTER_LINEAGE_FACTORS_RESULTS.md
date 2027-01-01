@@ -45,3 +45,63 @@ The new part does not mention the sinus-history surplus for green limit 2. The e
 Module: `SisterLineageFactors`. 36 theorems. Pure natural numbers, no `sorry`, no `native_decide`. Build with warnings as errors succeeds. Axioms are only `propext`, `Classical.choice` and `Quot.sound`; 34 theorems depend on no axioms.
 
 The module records the lineage steps, the shared primes, the horizon counts, the transported factors, the four route integers and their two-counts, the cross-limb residues, the opposite window sums, the repeated-row losses, the hundred-row equality, the collar-stand parents, and the collar-at-31 divisor.
+
+## Full 17-page note
+
+The uploaded Sister-lineages.pdf has 17 pages, and all 17 were read. The earlier guess that pages 15–17 held the arbitrary-length chain proof was wrong. The finished note inserts the shared-factor material as pages 10–12. The builder draft’s pages 10–14 are the finished note’s pages 13–17.
+
+| Finished pages | Content |
+|---|---|
+| 1–9 | Same topics as builder pages 1–9. |
+| 10–12 | New: shared factor of consecutive branching parents, the original collar stand, and the collar at 31. |
+| 13–14 | Builder pages 10–11, opposite window exceptions. |
+| 15–16 | Builder pages 12–13, repeated rows. |
+| 17 | Builder page 14, shape matches and checker options. |
+
+Differences from the builder source:
+
+- Page 1 outline. Builder: “Pages 10–13 prove two exclusions for circular routes. Page 14 gives the checks.” Finished note: “Pages 10–12 follow common factors, 13–16 prove two more exclusions and 17 gives the checks.”
+- Page 7 wording. Builder: “At its ith shoot, numbered from one”. Finished note: “Number the shoots from one.” Same rule.
+- Page 17 options. Builder listed `--lineage`, `--tail`, `--route` and `--check`. The finished note adds `--collar 3`, “Build both chains of three matching collars”. The sentence “Use python sister_lineages.py followed by one of these options” became “Use python sister_lineages.py with one of these options”.
+- The updated checker source is still not attached, so `--tail` and `--collar` were not rerun. Their stated jobs match the page 17 table, and the collar chains were recomputed directly.
+
+Pages 1–9 and 13–17 agree with the earlier checks. No numerical disagreement was found.
+
+## Claims on pages 10–12
+
+| # | Claim | Verdict |
+|---|---|---|
+| 24 | With u the actual branching parent and p the proposed parent, 2^(S+e) u − 3^n p = B, and gcd(u, p) = gcd(u, B) = gcd(p, B). | Confirmed on paper. Lean: `gcd_parents_eq_gcd_route` and `gcd_proposed_eq_gcd_route`, assuming the actual parent is not divisible by 3 and the proposed parent is odd. |
+| 25 | If the same fixed route repeats, the next actual parent is the previous proposed parent, so consecutive pairs keep the same common factor. | Confirmed on paper and in Lean: `common_factor_persists`. |
+| 26 | Every divisor of B occurs as that common factor in finite matches, by lifting the start by 2^(e+1) 3^h k. The actual parent increases by 6 · 3^h k, and B is coprime to 6. | The parent increase was checked on the collar example. The statement that every residue modulo B occurs is consistent on paper. Not formalized. |
+| 27 | Collar stand seeds 557 + 1944 j. For even j, u = 209 + 729 j and p = 371 + 1296 j, and 16u − 9p = 5. | Confirmed for even j. For odd j the formula for u fails, and the page restricts it to even j. |
+| 28 | Limb 10 to 18: seed 19,997, parents 7,499 and 13,331, planted 35,549, shared factor 1. Limb 64 to 114: seed 124,973, parents 46,865 and 83,315, planted 222,173, shared factor 5. | Confirmed. |
+| 29 | The planted seed is 989 + 3456 j, and 9 j′ = 16 j + 2 is equivalent to 9(7j′ + 2) = 16(7j + 2). At least k consecutive plantings fit when 9^k divides 7j + 2. Every integral next index is even. | Confirmed. Lean: `collar_step_preserves_scaled_index` and `collar_chain_length`. |
+| 30 | Start congruent to 0 modulo 10 gives common factor 1; start congruent to 4 modulo 10 gives common factor 5. Chains: 6,040 → 10,738 → 19,090 → 33,938 with factor 1, and 3,124 → 5,554 → 9,874 → 17,554 with factor 5. | The displayed chains are confirmed. The modulus 10 is a sufficient choice, not an invariant: 10 → 18 changes 0 modulo 10 into 8 modulo 10, while the common factor stays 1. The invariant is the residue modulo 5: the common factor is 5 exactly when j ≡ 4 mod 5, and one collar step preserves that residue. Lean: `collar_gcd_eq_five_of_mod`, `collar_gcd_eq_one_of_mod`, `collar_step_preserves_gcd`. |
+| 31 | No fixed positive index closes, because equal parents would give 7u = 5. | Consistent. For even j, 7(209 + 729 j) is larger than 5. |
+| 32 | If p divides u, then d + 3^n = 2^(S+e) · (u/p). Collar at 31: route from 103, S = 11, n = 9, B = 24,707 = 31 · 797, 797 + 3^9 = 2^12 · 5, and 155 = 5 · 31. | Confirmed. The example starts at a shoot, so the stronger seed requirement is not the one being tested, as the page says. |
+| 33 | If the parents coincide, their common factor equals that parent, is greater than 1 for a nontrivial closed return, and is strictly less than B, because 2^(S+e) − 3^n cannot be 1 when n ≥ 2. A prime B rules out every closing sister at that cut. | Consistent on paper. The modulo 8 obstruction was checked for small exponents and follows the stated reduction. Not formalized. |
+
+## Pages 15–17
+
+These pages repeat the repeated-row rule and the checks. They do not contain the arbitrary-length gcd proof.
+
+| # | Claim | Verdict |
+|---|---|---|
+| 34 | If 11r ≤ 8(q − 1), replacing r of q repeated rows by another arrangement with the same totals cannot close. For 100 rows, 28 aligned copies suffice, and the inequality is equality. | Confirmed numerically: 11 · 72 = 8 · 99, and (3/2)^8 < 3^3. The written proof on pages 15–16 is consistent. Lean records the equality, the ratio bound, the divisor 2,617, the four losses, and that a positive grouped step leaves an odd loss. The full loss bound and the divisibility argument are not formalized. |
+| 35 | GGR losses 23, 49, 31 and 19, and the six-row cross-limb example with 33 ≤ 40. | The four losses are confirmed. The six-row comparison 33 ≤ 40 is the threshold 11 · 3 ≤ 8 · 5, which holds. |
+| 36 | Shape-match table and the identities R(P(x)) = 2G(x) + 1 and R(2y + 1) = 2R(y) + 1. | The table matches the earlier check. The two identities are consistent by direct expansion. |
+| 37 | Checker options, including `--tail RGGRGGRR` and `--collar 3`. | The option list is readable. The updated script is not available, so those two options were not executed. |
+
+## Lean
+
+New module: `SisterLineageProofs`, 54 theorems. It does not import `SisterLineageFactors`. Pure natural numbers, no `sorry`, no `native_decide`. Build with warnings as errors succeeds. Axioms are only `propext`, `Classical.choice` and `Quot.sound`.
+
+Formalized in general:
+
+- Pairwise coprimality of the successive horizon factors: `pairwise_coprime_new_factors`.
+- One integer tests every closing sister: `closing_sister_route_integer`, `closing_sister_divisor`, `parent_dvd_route_integer`, `no_closing_sister_of_no_divisor`. The converse reconstruction of a legal start is not formalized.
+- Shared factor and its persistence: `gcd_parents_eq_gcd_route`, `gcd_proposed_eq_gcd_route`, `common_factor_persists`.
+- Arbitrary-length collar chains: the gcd is 1 or 5, the residue modulo 5 is preserved, and divisibility by 9^k passes to the next index.
+
+Still on paper: the repeated-row bound in full, the lifting that realizes every divisor, and the converse of the closing-sister test.
