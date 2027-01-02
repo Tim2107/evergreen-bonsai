@@ -184,3 +184,6 @@ name = "LineageTransferCounts"
 
 [[lean_lib]]
 name = "MissingPageProofs"
+
+[[lean_lib]]
+name = "VineTransferCounts"
