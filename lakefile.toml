@@ -196,3 +196,6 @@ name = "ReachInductionCounts"
 
 [[lean_lib]]
 name = "BlindBudAncestryCounts"
+
+[[lean_lib]]
+name = "NurseForkCounts"
