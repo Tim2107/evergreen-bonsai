@@ -199,3 +199,6 @@ name = "BlindBudAncestryCounts"
 
 [[lean_lib]]
 name = "NurseForkCounts"
+
+[[lean_lib]]
+name = "LevelGapProgressions"
