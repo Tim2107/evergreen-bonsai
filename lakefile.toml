@@ -187,3 +187,6 @@ name = "MissingPageProofs"
 
 [[lean_lib]]
 name = "VineTransferCounts"
+
+[[lean_lib]]
+name = "BlindBudReachCounts"
